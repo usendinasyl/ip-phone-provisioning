@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+  provisioning-server:
+    build: .
+    container_name: ip-phone-provisioning
+    ports:
+      - "8000:8000"    # REST API + Provisioning HTTP
+    environment:
+      - DB_PATH=/data/provisioning.db
+    volumes:
+      - db_data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  db_data:
